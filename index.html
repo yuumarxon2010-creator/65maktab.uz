@@ -1,0 +1,2008 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>65-Maktab — E-maktab portali</title>
+  <meta name="description" content="65-maktab o'quvchilari va ota-onalar uchun dars jadvali, elektron kitoblar, to'garaklar va aloqa portali." />
+  <meta property="og:title" content="65-Maktab — E-maktab portali" />
+  <meta property="og:description" content="65-maktab o'quvchilari va ota-onalar uchun dars jadvali, elektron kitoblar, to'garaklar va aloqa portali." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#241142" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       65-MAKTAB DESIGN TOKENS (60% Neutral / 30% Deep Purple / 10% Saffron Gold)
+       ========================================================================= */
+    :root {
+      --bg-canvas: #f7f6fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #efecf6;
+      --bg-today: #fffbeb;
+      --bg-today-badge: #fef3c7;
+
+      --purple-950: #1b0c34;
+      --purple-900: #241142;
+      --purple-800: #371b63;
+      --purple-700: #4c2885;
+      --purple-100: #ede7f8;
+      --purple-50: #f6f3fc;
+
+      --gold-500: #f5b700;
+      --gold-400: #ffcc29;
+      --gold-600: #d99b00;
+      --gold-900: #6b4c00;
+
+      --text-primary: #1c132d;
+      --text-secondary: #584e6b;
+      --text-muted: #786e8a;
+
+      --border-hairline: #e4dff0;
+      --border-strong: #cfc6e2;
+      --border-today: #f5b700;
+
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #991b1b;
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-xl: 22px;
+
+      --shadow-card: 0 1px 2px rgba(27, 12, 52, 0.04), 0 4px 12px rgba(27, 12, 52, 0.03);
+      --shadow-elevated: 0 8px 24px rgba(27, 12, 52, 0.08);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      background-color: var(--bg-canvas);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    }
+
+    button, input, a {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--gold-500);
+      outline-offset: 2px;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       TOP APP BAR (Compact <= 52px on mobile to honor 15% sticky height cap)
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--purple-900);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 6px 16px;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background-color: var(--gold-500);
+      color: var(--purple-950);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Segmented Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 8px;
+      min-height: 34px;
+      min-width: 36px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .lang-btn:hover {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background-color: var(--gold-500);
+      color: var(--purple-950);
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       HERO / CONTEXT STRIP (Non-sticky, rich E-maktab editorial feel)
+       ========================================================================= */
+    .hero-strip {
+      background: linear-gradient(135deg, var(--purple-900) 0%, var(--purple-800) 100%);
+      color: #ffffff;
+      padding: 20px 16px 26px;
+      border-bottom: 3px solid var(--gold-500);
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-heading {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.375rem, 2.5vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .hero-sub {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 58ch;
+    }
+
+    .hero-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold-400);
+      white-space: nowrap;
+    }
+
+    .hero-date svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================= */
+    .main-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 700;
+      color: var(--purple-900);
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    .section-meta {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       FILTER CONTROLS & CHIPS
+       ========================================================================= */
+    .chip-scroller {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .chip-scroller.is-horizontal {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        margin-left: -16px;
+        margin-right: -16px;
+        padding-left: 16px;
+        padding-right: 16px;
+        scrollbar-width: none;
+      }
+      .chip-scroller.is-horizontal::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .chip-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 120ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .chip-btn:hover {
+      border-color: var(--purple-700);
+      background-color: var(--purple-50);
+    }
+
+    .chip-btn:active {
+      transform: scale(0.97);
+    }
+
+    .chip-btn.is-active {
+      background-color: var(--purple-900);
+      border-color: var(--gold-500);
+      color: var(--gold-400);
+      box-shadow: 0 2px 8px rgba(36, 17, 66, 0.18);
+    }
+
+    /* Segmented Tabs (Books / Contacts sub-views) */
+    .segmented-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background-color: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .seg-btn {
+      flex: 1 1 auto;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      min-height: 44px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+    }
+
+    .seg-btn:hover {
+      color: var(--purple-900);
+    }
+
+    .seg-btn.is-active {
+      background-color: var(--bg-surface);
+      color: var(--purple-900);
+      box-shadow: 0 1px 3px rgba(27, 12, 52, 0.1);
+    }
+
+    /* Search Input */
+    .search-box {
+      position: relative;
+      margin-bottom: 18px;
+      max-width: 440px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px 10px 42px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.93rem;
+      transition: border-color 150ms var(--ease-out);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--purple-700);
+      box-shadow: 0 0 0 3px rgba(76, 40, 133, 0.12);
+    }
+
+    /* =========================================================================
+       GRID & CARDS (Single-level elevation, no nested cards, no left stripes)
+       ========================================================================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 980px) {
+      .cards-grid.cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .card.is-today {
+      background-color: var(--bg-today);
+      border: 1.5px solid var(--border-today);
+      box-shadow: 0 4px 16px rgba(245, 183, 0, 0.14);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .card.is-today .card-head {
+      border-bottom-color: rgba(245, 183, 0, 0.32);
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--purple-900);
+      line-height: 1.3;
+    }
+
+    .today-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-900);
+      background-color: var(--bg-today-badge);
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Schedule Lessons List */
+    .lesson-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lesson-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    .lesson-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--purple-700);
+      min-width: 20px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .card.is-today .lesson-num {
+      color: var(--gold-900);
+    }
+
+    .schedule-plain {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      white-space: pre-line;
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       BOOKS SECTION
+       ========================================================================= */
+    .book-group {
+      margin-bottom: 24px;
+    }
+
+    .book-group-title {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--purple-800);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .book-group-count {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .book-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .book-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .book-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--purple-50);
+      color: var(--purple-800);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .book-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .book-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background-color: var(--gold-500);
+      color: var(--purple-950);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+
+    .download-btn:hover {
+      background-color: var(--gold-400);
+    }
+
+    .download-btn:active {
+      transform: scale(0.97);
+    }
+
+    .download-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       CLUBS SECTION
+       ========================================================================= */
+    .club-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .club-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .club-meta strong {
+      color: var(--purple-900);
+      font-weight: 600;
+    }
+
+    .meta-sep {
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    /* =========================================================================
+       CONTACTS SECTION (Class Leaders & Subject Teachers)
+       ========================================================================= */
+    .contact-subsection {
+      margin-bottom: 28px;
+    }
+
+    .sub-heading {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--purple-900);
+    }
+
+    .contact-row-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .contact-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .contact-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--purple-900);
+      line-height: 1.3;
+    }
+
+    .contact-sub {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .call-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      background-color: var(--purple-900);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+
+    .call-link:hover {
+      background-color: var(--purple-800);
+    }
+
+    .call-link:active {
+      transform: scale(0.97);
+    }
+
+    .call-link svg {
+      width: 16px;
+      height: 16px;
+      color: var(--gold-400);
+      flex-shrink: 0;
+    }
+
+    .leader-cls {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--purple-900);
+      background-color: var(--bg-today-badge);
+      padding: 6px 12px;
+      border-radius: 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       SKELETON LOADERS, EMPTY STATES & ERROR STATES
+       ========================================================================= */
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .skeleton-box {
+      background: linear-gradient(90deg, #ece8f5 25%, #f6f4fa 50%, #ece8f5 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+      border-radius: 8px;
+    }
+
+    .skeleton-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sk-title { height: 20px; width: 52%; }
+    .sk-line { height: 14px; width: 100%; }
+    .sk-line.short { width: 72%; }
+    .sk-line.mid { width: 86%; }
+
+    .state-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      text-align: center;
+      max-width: 480px;
+      margin: 24px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .state-card.is-error {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .state-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background-color: var(--purple-50);
+      color: var(--purple-800);
+    }
+
+    .state-card.is-error .state-icon {
+      background-color: #fee2e2;
+      color: var(--danger-text);
+    }
+
+    .state-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .state-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+      max-width: 40ch;
+    }
+
+    .retry-btn {
+      margin-top: 4px;
+      border: 0;
+      background-color: var(--purple-900);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 20px;
+      min-height: 44px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-out);
+    }
+
+    .retry-btn:hover {
+      background-color: var(--purple-800);
+    }
+
+    /* =========================================================================
+       BOTTOM TAB NAVIGATION (Thumb-zone primary nav, compact <= 58px)
+       ========================================================================= */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-hairline);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .bottom-nav-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      height: 58px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      min-height: 44px;
+      cursor: pointer;
+      position: relative;
+      transition: color 150ms var(--ease-out);
+    }
+
+    .tab-btn svg {
+      width: 21px;
+      height: 21px;
+      transition: transform 150ms var(--ease-out);
+    }
+
+    .tab-label {
+      font-size: 0.69rem;
+      font-weight: 600;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .tab-btn:hover {
+      color: var(--purple-800);
+    }
+
+    .tab-btn.is-active {
+      color: var(--purple-900);
+    }
+
+    .tab-btn.is-active .tab-label {
+      font-weight: 700;
+    }
+
+    .tab-btn.is-active svg {
+      color: var(--purple-900);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.is-active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background-color: var(--gold-500);
+    }
+
+    @media (min-width: 768px) {
+      .bottom-nav {
+        left: 50%;
+        right: auto;
+        bottom: 14px;
+        transform: translateX(-50%);
+        width: min(640px, calc(100% - 32px));
+        border: 1px solid var(--border-strong);
+        border-radius: 18px;
+        box-shadow: var(--shadow-elevated);
+        padding-bottom: 0;
+      }
+
+      body {
+        padding-bottom: 92px;
+      }
+
+      .tab-label {
+        font-size: 0.76rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top App Bar: Brand + Language Switcher -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#schedule" class="brand" id="brand-link">
+        <span class="brand-mark" aria-hidden="true">65</span>
+        <span class="brand-title" id="brand-title">65-maktab</span>
+      </a>
+
+      <div class="lang-switch" role="group" aria-label="Tilni tanlash" id="lang-switch">
+        <button type="button" class="lang-btn" data-lang="uz_lat" aria-pressed="true" title="O'zbekcha (lotin)">O'z</button>
+        <button type="button" class="lang-btn" data-lang="uz_cyr" aria-pressed="false" title="Ўзбекча (кирилл)">Ўз</button>
+        <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false" title="Русский">Ру</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">En</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contextual Hero Strip -->
+  <section class="hero-strip">
+    <div class="hero-inner">
+      <div class="hero-row">
+        <div>
+          <h1 class="hero-heading" id="hero-heading">E-maktab axborot portali</h1>
+          <p class="hero-sub" id="hero-sub">Dars jadvali, elektron darsliklar, to'garaklar va o'qituvchilar bilan aloqa</p>
+        </div>
+        <div class="hero-date" id="hero-date">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span id="today-text"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <main class="main-wrap" id="app-content" aria-live="polite"></main>
+
+  <!-- Bottom Tab Navigation -->
+  <nav class="bottom-nav" aria-label="Asosiy bo'limlar">
+    <div class="bottom-nav-inner">
+      <button type="button" class="tab-btn is-active" data-tab="schedule" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+          <path d="M16 2v4M8 2v4M3 10h18"></path>
+          <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path>
+        </svg>
+        <span class="tab-label" data-i18n="nav_schedule">Jadval</span>
+      </button>
+
+      <button type="button" class="tab-btn" data-tab="books">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span class="tab-label" data-i18n="nav_books">Kitoblar</span>
+      </button>
+
+      <button type="button" class="tab-btn" data-tab="clubs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span class="tab-label" data-i18n="nav_clubs">To'garaklar</span>
+      </button>
+
+      <button type="button" class="tab-btn" data-tab="contacts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+        <span class="tab-label" data-i18n="nav_contacts">Aloqa</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         CONFIGURATION — Change API base URL in one place
+         ======================================================================= */
+      const API = "https://atczpwwgfe.apps.bot-hosting.cloud";
+
+      const STORAGE_KEYS = {
+        LANG: 'school65_lang',
+        CLASS: 'school65_selected_class'
+      };
+
+      /* =======================================================================
+         TRANSLATIONS (Uzbek Latin, Uzbek Cyrillic, Russian, English)
+         ======================================================================= */
+      const I18N = {
+        uz_lat: {
+          htmlLang: 'uz',
+          pageTitle: "65-Maktab — E-maktab portali",
+          brandTitle: "65-maktab",
+          heroHeading: "E-maktab axborot portali",
+          heroSub: "Dars jadvali, elektron darsliklar, to'garaklar va o'qituvchilar bilan aloqa",
+          nav_schedule: "Jadval",
+          nav_books: "Kitoblar",
+          nav_clubs: "To'garaklar",
+          nav_contacts: "Aloqa",
+          scheduleTitle: "Dars jadvali",
+          selectClass: "Sinfni tanlang",
+          classesCount: "ta sinf",
+          todayBadge: "Bugun",
+          noLessons: "Bu kun uchun darslar kiritilmagan",
+          booksTitle: "Elektron kitoblar",
+          booksSub: "Yuklab olish uchun kerakli bo'limni tanlang",
+          cat_class: "Sinflar",
+          cat_subject: "Fanlar",
+          cat_club: "To'garaklar",
+          cat_other: "Boshqa",
+          searchBooks: "Kitob nomini qidirish...",
+          download: "Yuklab olish",
+          booksCount: "ta kitob",
+          clubsTitle: "Maktab to'garaklari",
+          clubsCount: "ta to'garak",
+          teacherLabel: "Ustoz",
+          membersLabel: "a'zo",
+          noDesc: "Tavsif qo'shilmagan.",
+          contactsTitle: "Aloqa va rahbarlar",
+          leadersTitle: "Sinf rahbarlari",
+          teachersTitle: "Fan o'qituvchilari raqamlari",
+          searchContacts: "Ism, sinf yoki fan bo'yicha qidirish...",
+          callAction: "Qo'ng'iroq",
+          emptyTitle: "Ma'lumot topilmadi",
+          emptyDesc: "Hozircha bu bo'limda ko'rsatish uchun ma'lumot mavjud emas.",
+          emptySearchDesc: "Qidiruv so'rovingizga mos natija topilmadi.",
+          errorTitle: "Ma'lumotni yuklab bo'lmadi",
+          errorDesc: "Server bilan aloqada xatolik yuz berdi. Internet aloqasini tekshirib, qayta urinib ko'ring.",
+          retry: "Qayta urinish",
+          weekdays: ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"],
+          months: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"]
+        },
+        uz_cyr: {
+          htmlLang: 'uz-Cyrl',
+          pageTitle: "65-Мактаб — Е-мактаб портали",
+          brandTitle: "65-мактаб",
+          heroHeading: "Е-мактаб ахборот портали",
+          heroSub: "Дарс жадвали, электрон дарсликлар, тўгараклар ва ўқитувчилар билан алоқа",
+          nav_schedule: "Жадвал",
+          nav_books: "Китоблар",
+          nav_clubs: "Тўгараклар",
+          nav_contacts: "Алоқа",
+          scheduleTitle: "Дарс жадвали",
+          selectClass: "Синфни танланг",
+          classesCount: "та синф",
+          todayBadge: "Бугун",
+          noLessons: "Бу кун учун дарслар киритилмаган",
+          booksTitle: "Электрон китоблар",
+          booksSub: "Юклаб олиш учун керакли бўлимни танланг",
+          cat_class: "Синфлар",
+          cat_subject: "Фанлар",
+          cat_club: "Тўгараклар",
+          cat_other: "Бошқа",
+          searchBooks: "Китоб номини қидириш...",
+          download: "Юклаб олиш",
+          booksCount: "та китоб",
+          clubsTitle: "Мактаб тўгараклари",
+          clubsCount: "та тўгарак",
+          teacherLabel: "Устоз",
+          membersLabel: "аъзо",
+          noDesc: "Тавсиф қўшилмаган.",
+          contactsTitle: "Алоқа ва раҳбарлар",
+          leadersTitle: "Синф раҳбарлари",
+          teachersTitle: "Фан ўқитувчилари рақамлари",
+          searchContacts: "Исм, синф ёки фан бўйича қидириш...",
+          callAction: "Қўнғироқ",
+          emptyTitle: "Маълумот топилмади",
+          emptyDesc: "Ҳозирча бу бўлимда кўрсатиш учун маълумот мавжуд эмас.",
+          emptySearchDesc: "Қидирув сўровингизга мос натижа топилмади.",
+          errorTitle: "Маълумотни юклаб бўлмади",
+          errorDesc: "Сервер билан алоқада хатолик юз берди. Интернет алоқасини текшириб, қайта уриниб кўринг.",
+          retry: "Қайта уриниш",
+          weekdays: ["Якшанба", "Душанба", "Сешанба", "Чоршанба", "Пайшанба", "Жума", "Шанба"],
+          months: ["январ", "феврал", "март", "апрел", "май", "июн", "июл", "август", "сентябр", "октябр", "ноябр", "декабр"]
+        },
+        ru: {
+          htmlLang: 'ru',
+          pageTitle: "Школа №65 — Электронный портал",
+          brandTitle: "Школа №65",
+          heroHeading: "Информационный портал школы",
+          heroSub: "Расписание уроков, электронные учебники, кружки и контакты учителей",
+          nav_schedule: "Расписание",
+          nav_books: "Учебники",
+          nav_clubs: "Кружки",
+          nav_contacts: "Контакты",
+          scheduleTitle: "Расписание уроков",
+          selectClass: "Выберите класс",
+          classesCount: "классов",
+          todayBadge: "Сегодня",
+          noLessons: "На этот день уроки не указаны",
+          booksTitle: "Электронные учебники",
+          booksSub: "Выберите нужный раздел для скачивания",
+          cat_class: "Классы",
+          cat_subject: "Предметы",
+          cat_club: "Кружки",
+          cat_other: "Другое",
+          searchBooks: "Поиск по названию книги...",
+          download: "Скачать",
+          booksCount: "книг",
+          clubsTitle: "Школьные кружки",
+          clubsCount: "кружков",
+          teacherLabel: "Руководитель",
+          membersLabel: "участн.",
+          noDesc: "Описание не добавлено.",
+          contactsTitle: "Контакты и классные руководители",
+          leadersTitle: "Классные руководители",
+          teachersTitle: "Телефоны учителей-предметников",
+          searchContacts: "Поиск по имени, классу или предмету...",
+          callAction: "Позвонить",
+          emptyTitle: "Данные не найдены",
+          emptyDesc: "В этом разделе пока нет данных для отображения.",
+          emptySearchDesc: "По вашему запросу ничего не найдено.",
+          errorTitle: "Не удалось загрузить данные",
+          errorDesc: "Ошибка соединения с сервером. Проверьте подключение к интернету и повторите попытку.",
+          retry: "Повторить",
+          weekdays: ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"],
+          months: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
+        },
+        en: {
+          htmlLang: 'en',
+          pageTitle: "School #65 — E-School Portal",
+          brandTitle: "School #65",
+          heroHeading: "School Information Portal",
+          heroSub: "Class timetables, digital textbooks, after-school clubs, and staff contacts",
+          nav_schedule: "Schedule",
+          nav_books: "Books",
+          nav_clubs: "Clubs",
+          nav_contacts: "Contacts",
+          scheduleTitle: "Class Schedule",
+          selectClass: "Select a class",
+          classesCount: "classes",
+          todayBadge: "Today",
+          noLessons: "No lessons listed for this day",
+          booksTitle: "Digital Textbooks",
+          booksSub: "Choose a category below to download books",
+          cat_class: "By Class",
+          cat_subject: "By Subject",
+          cat_club: "By Club",
+          cat_other: "Other",
+          searchBooks: "Search book title...",
+          download: "Download",
+          booksCount: "books",
+          clubsTitle: "School Clubs",
+          clubsCount: "clubs",
+          teacherLabel: "Instructor",
+          membersLabel: "members",
+          noDesc: "No description available.",
+          contactsTitle: "Contacts & Class Leaders",
+          leadersTitle: "Class Leaders",
+          teachersTitle: "Subject Teachers",
+          searchContacts: "Search by name, class, or subject...",
+          callAction: "Call",
+          emptyTitle: "No data available",
+          emptyDesc: "There is currently nothing to display in this section.",
+          emptySearchDesc: "No results match your search query.",
+          errorTitle: "Failed to load data",
+          errorDesc: "Could not reach the server. Please check your connection and try again.",
+          retry: "Try again",
+          weekdays: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+        }
+      };
+
+      /* =======================================================================
+         APPLICATION STATE
+         ======================================================================= */
+      const savedLang = safeGetStorage(STORAGE_KEYS.LANG);
+      const state = {
+        lang: I18N[savedLang] ? savedLang : 'uz_lat',
+        tab: getInitialTab(),
+        selectedClass: safeGetStorage(STORAGE_KEYS.CLASS) || null,
+        bookCategory: 'class',
+        bookQuery: '',
+        contactQuery: '',
+        cache: {
+          schedules: { status: 'idle', data: null, error: null },
+          books: { status: 'idle', data: null, error: null },
+          clubs: { status: 'idle', data: null, error: null },
+          contacts: { status: 'idle', data: null, error: null }
+        }
+      };
+
+      const ENDPOINTS = {
+        schedules: '/public/schedules',
+        books: '/public/books',
+        clubs: '/public/clubs',
+        contacts: '/public/contacts'
+      };
+
+      const TAB_TO_RESOURCE = {
+        schedule: 'schedules',
+        books: 'books',
+        clubs: 'clubs',
+        contacts: 'contacts'
+      };
+
+      /* =======================================================================
+         UTILITIES
+         ======================================================================= */
+      function safeGetStorage(key) {
+        try {
+          return localStorage.getItem(key);
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch (_) {
+          // Ignore storage quota / private mode restrictions
+        }
+      }
+
+      function getInitialTab() {
+        const hash = (window.location.hash || '').replace('#', '').trim();
+        return ['schedule', 'books', 'clubs', 'contacts'].includes(hash) ? hash : 'schedule';
+      }
+
+      function t() {
+        return I18N[state.lang] || I18N.uz_lat;
+      }
+
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /**
+       * Natural sort for class labels like "1-A", "5-B", "10-A", "11-V"
+       */
+      function compareClassNames(a, b) {
+        const parse = (str) => {
+          const m = String(str).match(/^(\d+)\s*[-–]?\s*(.*)$/);
+          return m ? [parseInt(m[1], 10), m[2].trim().toLowerCase()] : [999, String(str).toLowerCase()];
+        };
+        const [numA, restA] = parse(a);
+        const [numB, restB] = parse(b);
+        if (numA !== numB) return numA - numB;
+        return restA.localeCompare(restB);
+      }
+
+      /**
+       * Maps weekday names across Uzbek (Latin/Cyrillic), Russian, and English
+       * to JS getDay() index (0 = Sunday, 1 = Monday ... 6 = Saturday)
+       */
+      function normalizeDayIndex(dayName) {
+        const s = String(dayName || '').trim().toLowerCase();
+        const map = [
+          { idx: 1, keys: ['dushanba', 'душанба', 'понедельник', 'monday', 'mon'] },
+          { idx: 2, keys: ['seshanba', 'сешанба', 'вторник', 'tuesday', 'tue'] },
+          { idx: 3, keys: ['chorshanba', 'чоршанба', 'среда', 'wednesday', 'wed'] },
+          { idx: 4, keys: ['payshanba', 'пайшанба', 'четверг', 'thursday', 'thu'] },
+          { idx: 5, keys: ['juma', 'жума', 'пятница', 'friday', 'fri'] },
+          { idx: 6, keys: ['shanba', 'шанба', 'суббота', 'saturday', 'sat'] },
+          { idx: 0, keys: ['yakshanba', 'якшанба', 'воскресенье', 'sunday', 'sun'] }
+        ];
+        for (const item of map) {
+          if (item.keys.some((k) => s === k || s.startsWith(k))) {
+            return item.idx;
+          }
+        }
+        return -1;
+      }
+
+      function sortWeekdays(days) {
+        const order = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 0: 7 };
+        return [...days].sort((a, b) => {
+          const idxA = normalizeDayIndex(a);
+          const idxB = normalizeDayIndex(b);
+          const wA = order[idxA] || 99;
+          const wB = order[idxB] || 99;
+          return wA - wB;
+        });
+      }
+
+      function formatLocalizedDayTitle(rawDay) {
+        const idx = normalizeDayIndex(rawDay);
+        if (idx >= 0) {
+          return t().weekdays[idx];
+        }
+        return rawDay;
+      }
+
+      function sanitizePhoneHref(phone) {
+        const cleaned = String(phone || '').replace(/[^\d+]/g, '');
+        return cleaned ? 'tel:' + cleaned : '#';
+      }
+
+      function formatTodayBanner() {
+        const now = new Date();
+        const dict = t();
+        const wd = dict.weekdays[now.getDay()];
+        const month = dict.months[now.getMonth()];
+        const day = now.getDate();
+        if (state.lang === 'en') {
+          return wd + ', ' + month + ' ' + day;
+        }
+        return wd + ', ' + day + '-' + month;
+      }
+
+      /* =======================================================================
+         DATA FETCHING WITH CACHE & RETRY
+         ======================================================================= */
+      async function fetchResource(key, force = false) {
+        const entry = state.cache[key];
+        if (!force && (entry.status === 'loading' || entry.status === 'ready')) {
+          return;
+        }
+
+        entry.status = 'loading';
+        entry.error = null;
+        renderCurrentTab();
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+        try {
+          const response = await fetch(API + ENDPOINTS[key], {
+            method: 'GET',
+            headers: { 'Accept': 'application/json' },
+            signal: controller.signal
+          });
+
+          clearTimeout(timeoutId);
+
+          if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+          }
+
+          const data = await response.json();
+          entry.data = data;
+          entry.status = 'ready';
+
+          // Select default class for schedules if none saved or missing
+          if (key === 'schedules' && data && typeof data === 'object') {
+            const classKeys = Object.keys(data).sort(compareClassNames);
+            if (classKeys.length > 0 && (!state.selectedClass || !data[state.selectedClass])) {
+              state.selectedClass = classKeys[0];
+              safeSetStorage(STORAGE_KEYS.CLASS, state.selectedClass);
+            }
+          }
+
+          // Pick first non-empty book category if current is empty
+          if (key === 'books' && data && typeof data === 'object') {
+            const cats = ['class', 'subject', 'club', 'other'];
+            if (!Array.isArray(data[state.bookCategory]) || data[state.bookCategory].length === 0) {
+              const firstAvailable = cats.find((c) => Array.isArray(data[c]) && data[c].length > 0);
+              if (firstAvailable) {
+                state.bookCategory = firstAvailable;
+              }
+            }
+          }
+        } catch (err) {
+          clearTimeout(timeoutId);
+          entry.status = 'error';
+          entry.error = err && err.message ? err.message : 'Network error';
+        }
+
+        renderCurrentTab();
+      }
+
+      /* =======================================================================
+         UI CHROME UPDATES (Language, Header, Bottom Tabs)
+         ======================================================================= */
+      function applyChromeTranslations() {
+        const dict = t();
+        document.documentElement.lang = dict.htmlLang;
+        document.title = dict.pageTitle;
+        document.getElementById('brand-title').textContent = dict.brandTitle;
+        document.getElementById('hero-heading').textContent = dict.heroHeading;
+        document.getElementById('hero-sub').textContent = dict.heroSub;
+        document.getElementById('today-text').textContent = formatTodayBanner();
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (dict[k]) el.textContent = dict[k];
+        });
+
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-lang') === state.lang;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+
+      function updateActiveTabButtons() {
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          const isCurrent = btn.getAttribute('data-tab') === state.tab;
+          btn.classList.toggle('is-active', isCurrent);
+          if (isCurrent) {
+            btn.setAttribute('aria-current', 'page');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      /* =======================================================================
+         SHARED RENDER HELPERS (Skeletons, Empty, Error)
+         ======================================================================= */
+      function renderSkeleton(tab) {
+        const count = tab === 'books' ? 4 : 6;
+        let cards = '';
+        for (let i = 0; i < count; i++) {
+          cards += `
+            <div class="skeleton-card" aria-hidden="true">
+              <div class="skeleton-box sk-title"></div>
+              <div class="skeleton-box sk-line"></div>
+              <div class="skeleton-box sk-line mid"></div>
+              <div class="skeleton-box sk-line short"></div>
+            </div>
+          `;
+        }
+        return `
+          <div class="section-head">
+            <div class="skeleton-box" style="height:26px;width:190px;"></div>
+          </div>
+          <div class="cards-grid">${cards}</div>
+        `;
+      }
+
+      function renderErrorState(resourceKey) {
+        const dict = t();
+        return `
+          <div class="state-card is-error" role="alert">
+            <div class="state-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </div>
+            <h2 class="state-title">${escapeHtml(dict.errorTitle)}</h2>
+            <p class="state-desc">${escapeHtml(dict.errorDesc)}</p>
+            <button type="button" class="retry-btn" data-retry="${escapeHtml(resourceKey)}">${escapeHtml(dict.retry)}</button>
+          </div>
+        `;
+      }
+
+      function renderEmptyState(isSearch = false) {
+        const dict = t();
+        return `
+          <div class="state-card">
+            <div class="state-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <h2 class="state-title">${escapeHtml(dict.emptyTitle)}</h2>
+            <p class="state-desc">${escapeHtml(isSearch ? dict.emptySearchDesc : dict.emptyDesc)}</p>
+          </div>
+        `;
+      }
+
+      /* =======================================================================
+         SECTION 1: DARS JADVALI (SCHEDULES)
+         ======================================================================= */
+      function formatScheduleBody(rawText) {
+        const dict = t();
+        const text = String(rawText || '').trim();
+        if (!text) {
+          return `<p class="schedule-plain" style="color:var(--text-muted)">${escapeHtml(dict.noLessons)}</p>`;
+        }
+
+        const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        // If multi-line schedule, render numbered rows with tabular alignment
+        if (lines.length > 1) {
+          const itemsHtml = lines.map((line, idx) => {
+            const match = line.match(/^(\d+)\s*[.)\-:]\s*(.+)$/);
+            const num = match ? match[1] : String(idx + 1);
+            const subj = match ? match[2] : line;
+            return `
+              <li class="lesson-row">
+                <span class="lesson-num tabular-nums">${escapeHtml(num)}.</span>
+                <span>${escapeHtml(subj)}</span>
+              </li>
+            `;
+          }).join('');
+          return `<ul class="lesson-list">${itemsHtml}</ul>`;
+        }
+
+        return `<p class="schedule-plain">${escapeHtml(text)}</p>`;
+      }
+
+      function renderSchedulesView(data) {
+        const dict = t();
+        if (!data || typeof data !== 'object' || Object.keys(data).length === 0) {
+          return renderEmptyState(false);
+        }
+
+        const classList = Object.keys(data).sort(compareClassNames);
+        if (!state.selectedClass || !data[state.selectedClass]) {
+          state.selectedClass = classList[0];
+        }
+
+        const chipsHtml = classList.map((cls) => {
+          const active = cls === state.selectedClass;
+          return `
+            <button type="button" class="chip-btn ${active ? 'is-active' : ''}" data-class="${escapeHtml(cls)}" aria-pressed="${active}">
+              ${escapeHtml(cls)}
+            </button>
+          `;
+        }).join('');
+
+        const classSchedule = data[state.selectedClass] || {};
+        const days = sortWeekdays(Object.keys(classSchedule));
+        const todayJsIndex = new Date().getDay();
+
+        const dayCardsHtml = days.length === 0
+          ? renderEmptyState(false)
+          : `<div class="cards-grid cols-3">
+              ${days.map((dayKey) => {
+                const isToday = normalizeDayIndex(dayKey) === todayJsIndex;
+                const displayDay = formatLocalizedDayTitle(dayKey);
+                return `
+                  <article class="card ${isToday ? 'is-today' : ''}">
+                    <div class="card-head">
+                      <h3 class="card-title">${escapeHtml(displayDay)}</h3>
+                      ${isToday ? `<span class="today-tag">${escapeHtml(dict.todayBadge)}</span>` : ''}
+                    </div>
+                    ${formatScheduleBody(classSchedule[dayKey])}
+                  </article>
+                `;
+              }).join('')}
+            </div>`;
+
+        return `
+          <div class="section-head">
+            <h2 class="section-title">${escapeHtml(dict.scheduleTitle)} — ${escapeHtml(state.selectedClass)}</h2>
+            <span class="section-meta tabular-nums">${classList.length} ${escapeHtml(dict.classesCount)}</span>
+          </div>
+          <div class="chip-scroller is-horizontal" role="group" aria-label="${escapeHtml(dict.selectClass)}">
+            ${chipsHtml}
+          </div>
+          ${dayCardsHtml}
+        `;
+      }
+
+      /* =======================================================================
+         SECTION 2: ELEKTRON KITOBLAR (BOOKS)
+         ======================================================================= */
+      function renderBooksView(data) {
+        const dict = t();
+        if (!data || typeof data !== 'object') {
+          return renderEmptyState(false);
+        }
+
+        const categoryDefs = [
+          { key: 'class', label: dict.cat_class },
+          { key: 'subject', label: dict.cat_subject },
+          { key: 'club', label: dict.cat_club }
+        ];
+
+        if (Array.isArray(data.other) && data.other.length > 0) {
+          categoryDefs.push({ key: 'other', label: dict.cat_other });
+        }
+
+        const groups = Array.isArray(data[state.bookCategory]) ? data[state.bookCategory] : [];
+        const query = state.bookQuery.trim().toLowerCase();
+
+        const filteredGroups = groups.map((group) => {
+          const items = Array.isArray(group.items) ? group.items : [];
+          const matching = query
+            ? items.filter((item) =>
+                String(item.title || '').toLowerCase().includes(query) ||
+                String(group.label || '').toLowerCase().includes(query)
+              )
+            : items;
+          return { label: group.label, items: matching };
+        }).filter((g) => g.items.length > 0);
+
+        const totalBooks = filteredGroups.reduce((sum, g) => sum + g.items.length, 0);
+
+        const segHtml = categoryDefs.map((cat) => {
+          const active = cat.key === state.bookCategory;
+          return `
+            <button type="button" class="seg-btn ${active ? 'is-active' : ''}" data-book-cat="${cat.key}" aria-pressed="${active}">
+              ${escapeHtml(cat.label)}
+            </button>
+          `;
+        }).join('');
+
+        const groupsHtml = filteredGroups.length === 0
+          ? renderEmptyState(Boolean(query))
+          : filteredGroups.map((group) => `
+              <section class="book-group">
+                <h3 class="book-group-title">
+                  <span>${escapeHtml(group.label || '')}</span>
+                  <span class="book-group-count tabular-nums">${group.items.length} ${escapeHtml(dict.booksCount)}</span>
+                </h3>
+                <div class="cards-grid">
+                  ${group.items.map((book) => {
+                    const dlUrl = API + '/public/book/' + encodeURIComponent(book.id);
+                    return `
+                      <article class="book-card">
+                        <div class="book-info">
+                          <div class="book-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                          </div>
+                          <h4 class="book-title">${escapeHtml(book.title)}</h4>
+                        </div>
+                        <a href="${escapeHtml(dlUrl)}" class="download-btn" target="_blank" rel="noopener noreferrer" download>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                          </svg>
+                          <span>${escapeHtml(dict.download)}</span>
+                        </a>
+                      </article>
+                    `;
+                  }).join('')}
+                </div>
+              </section>
+            `).join('');
+
+        return `
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">${escapeHtml(dict.booksTitle)}</h2>
+            </div>
+            <span class="section-meta tabular-nums">${totalBooks} ${escapeHtml(dict.booksCount)}</span>
+          </div>
+
+          <div class="segmented-bar" role="group" aria-label="${escapeHtml(dict.booksSub)}">
+            ${segHtml}
+          </div>
+
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              class="search-input"
+              id="book-search-input"
+              value="${escapeHtml(state.bookQuery)}"
+              placeholder="${escapeHtml(dict.searchBooks)}"
+              aria-label="${escapeHtml(dict.searchBooks)}"
+            />
+          </div>
+
+          ${groupsHtml}
+        `;
+      }
+
+      /* =======================================================================
+         SECTION 3: TO'GARAKLAR (CLUBS)
+         ======================================================================= */
+      function renderClubsView(data) {
+        const dict = t();
+        if (!Array.isArray(data) || data.length === 0) {
+          return renderEmptyState(false);
+        }
+
+        const cardsHtml = data.map((club) => {
+          const membersCount = Array.isArray(club.members)
+            ? club.members.length
+            : (club.members != null ? club.members : 0);
+
+          return `
+            <article class="card">
+              <div class="card-head">
+                <h3 class="card-title">${escapeHtml(club.title)}</h3>
+              </div>
+              <p class="club-desc">${escapeHtml(club.description || dict.noDesc)}</p>
+              <div class="club-meta">
+                <span>${escapeHtml(dict.teacherLabel)}: <strong>${escapeHtml(club.teacher || '—')}</strong></span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span class="tabular-nums"><strong>${escapeHtml(membersCount)}</strong> ${escapeHtml(dict.membersLabel)}</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <div class="section-head">
+            <h2 class="section-title">${escapeHtml(dict.clubsTitle)}</h2>
+            <span class="section-meta tabular-nums">${data.length} ${escapeHtml(dict.clubsCount)}</span>
+          </div>
+          <div class="cards-grid cols-3">${cardsHtml}</div>
+        `;
+      }
+
+      /* =======================================================================
+         SECTION 4: ALOQA (CLASS LEADERS & SUBJECT TEACHERS)
+         ======================================================================= */
+      function renderContactsView(data) {
+        const dict = t();
+        if (!data || typeof data !== 'object') {
+          return renderEmptyState(false);
+        }
+
+        const leadersRaw = Array.isArray(data.leaders) ? data.leaders : [];
+        const contactsRaw = Array.isArray(data.contacts) ? data.contacts : [];
+        const query = state.contactQuery.trim().toLowerCase();
+
+        const leaders = [...leadersRaw]
+          .sort((a, b) => compareClassNames(a.cls || '', b.cls || ''))
+          .filter((item) => {
+            if (!query) return true;
+            return (
+              String(item.name || '').toLowerCase().includes(query) ||
+              String(item.cls || '').toLowerCase().includes(query) ||
+              String(item.subject || '').toLowerCase().includes(query)
+            );
+          });
+
+        const contacts = contactsRaw.filter((item) => {
+          if (!query) return true;
+          return (
+            String(item.subject || '').toLowerCase().includes(query) ||
+            String(item.phone || '').toLowerCase().includes(query)
+          );
+        });
+
+        const leadersHtml = leaders.length === 0 ? '' : `
+          <section class="contact-subsection">
+            <h3 class="sub-heading">${escapeHtml(dict.leadersTitle)}</h3>
+            <div class="cards-grid">
+              ${leaders.map((leader) => `
+                <article class="contact-row-card">
+                  <div class="contact-main">
+                    <span class="contact-title">${escapeHtml(leader.name || '—')}</span>
+                    <span class="contact-sub">${escapeHtml(leader.subject || '')}</span>
+                  </div>
+                  <span class="leader-cls tabular-nums">${escapeHtml(leader.cls || '—')}</span>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        `;
+
+        const contactsHtml = contacts.length === 0 ? '' : `
+          <section class="contact-subsection">
+            <h3 class="sub-heading">${escapeHtml(dict.teachersTitle)}</h3>
+            <div class="cards-grid">
+              ${contacts.map((c) => `
+                <article class="contact-row-card">
+                  <div class="contact-main">
+                    <span class="contact-title">${escapeHtml(c.subject || '—')}</span>
+                    <span class="contact-sub tabular-nums">${escapeHtml(c.phone || '')}</span>
+                  </div>
+                  <a href="${escapeHtml(sanitizePhoneHref(c.phone))}" class="call-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <span>${escapeHtml(dict.callAction)}</span>
+                  </a>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        `;
+
+        const bodyHtml = (!leadersHtml && !contactsHtml)
+          ? renderEmptyState(Boolean(query))
+          : leadersHtml + contactsHtml;
+
+        return `
+          <div class="section-head">
+            <h2 class="section-title">${escapeHtml(dict.contactsTitle)}</h2>
+          </div>
+
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              class="search-input"
+              id="contact-search-input"
+              value="${escapeHtml(state.contactQuery)}"
+              placeholder="${escapeHtml(dict.searchContacts)}"
+              aria-label="${escapeHtml(dict.searchContacts)}"
+            />
+          </div>
+
+          ${bodyHtml}
+        `;
+      }
+
+      /* =======================================================================
+         MAIN RENDER ORCHESTRATOR
+         ======================================================================= */
+      function renderCurrentTab() {
+        const container = document.getElementById('app-content');
+        const resourceKey = TAB_TO_RESOURCE[state.tab];
+        const resource = state.cache[resourceKey];
+
+        // Preserve focus/caret position when typing in search boxes
+        const activeId = document.activeElement && document.activeElement.id;
+        const selectionStart = document.activeElement && document.activeElement.selectionStart;
+
+        if (resource.status === 'idle' || resource.status === 'loading') {
+          container.innerHTML = renderSkeleton(state.tab);
+          return;
+        }
+
+        if (resource.status === 'error') {
+          container.innerHTML = renderErrorState(resourceKey);
+          return;
+        }
+
+        if (state.tab === 'schedule') {
+          container.innerHTML = renderSchedulesView(resource.data);
+        } else if (state.tab === 'books') {
+          container.innerHTML = renderBooksView(resource.data);
+        } else if (state.tab === 'clubs') {
+          container.innerHTML = renderClubsView(resource.data);
+        } else if (state.tab === 'contacts') {
+          container.innerHTML = renderContactsView(resource.data);
+        }
+
+        if (activeId === 'book-search-input' || activeId === 'contact-search-input') {
+          const inputEl = document.getElementById(activeId);
+          if (inputEl) {
+            inputEl.focus();
+            if (typeof selectionStart === 'number') {
+              inputEl.setSelectionRange(selectionStart, selectionStart);
+            }
+          }
+        }
+      }
+
+      function switchTab(nextTab) {
+        if (!TAB_TO_RESOURCE[nextTab]) return;
+        state.tab = nextTab;
+        if (window.location.hash !== '#' + nextTab) {
+          history.replaceState(null, '', '#' + nextTab);
+        }
+        updateActiveTabButtons();
+        const resourceKey = TAB_TO_RESOURCE[nextTab];
+        if (state.cache[resourceKey].status === 'idle') {
+          fetchResource(resourceKey);
+        } else {
+          renderCurrentTab();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* =======================================================================
+         EVENT LISTENERS (Delegated for zero-overhead dynamic DOM updates)
+         ======================================================================= */
+      document.getElementById('lang-switch').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-lang]');
+        if (!btn) return;
+        const nextLang = btn.getAttribute('data-lang');
+        if (!I18N[nextLang] || nextLang === state.lang) return;
+        state.lang = nextLang;
+        safeSetStorage(STORAGE_KEYS.LANG, nextLang);
+        applyChromeTranslations();
+        renderCurrentTab();
+      });
+
+      document.querySelector('.bottom-nav').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-tab]');
+        if (!btn) return;
+        switchTab(btn.getAttribute('data-tab'));
+      });
+
+      document.getElementById('brand-link').addEventListener('click', (e) => {
+        e.preventDefault();
+        switchTab('schedule');
+      });
+
+      document.getElementById('app-content').addEventListener('click', (e) => {
+        const classBtn = e.target.closest('[data-class]');
+        if (classBtn) {
+          state.selectedClass = classBtn.getAttribute('data-class');
+          safeSetStorage(STORAGE_KEYS.CLASS, state.selectedClass);
+          renderCurrentTab();
+          return;
+        }
+
+        const catBtn = e.target.closest('[data-book-cat]');
+        if (catBtn) {
+          state.bookCategory = catBtn.getAttribute('data-book-cat');
+          renderCurrentTab();
+          return;
+        }
+
+        const retryBtn = e.target.closest('[data-retry]');
+        if (retryBtn) {
+          fetchResource(retryBtn.getAttribute('data-retry'), true);
+        }
+      });
+
+      document.getElementById('app-content').addEventListener('input', (e) => {
+        if (e.target.id === 'book-search-input') {
+          state.bookQuery = e.target.value;
+          renderCurrentTab();
+        } else if (e.target.id === 'contact-search-input') {
+          state.contactQuery = e.target.value;
+          renderCurrentTab();
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        const next = getInitialTab();
+        if (next !== state.tab) {
+          switchTab(next);
+        }
+      });
+
+      /* =======================================================================
+         INITIALIZATION
+         ======================================================================= */
+      applyChromeTranslations();
+      updateActiveTabButtons();
+      renderCurrentTab();
+      fetchResource(TAB_TO_RESOURCE[state.tab]);
+    })();
+  </script>
+</body>
+</html>
